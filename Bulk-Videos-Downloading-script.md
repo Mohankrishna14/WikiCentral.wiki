@@ -1,0 +1,11 @@
+
+Step 1: Create rtsp_links.txt
+
+
+ ```
+ rtsp://user:pass@192.168.1.10:554/stream1
+ rtsp://user:pass@192.168.1.11:554/stream1
+ rtsp://user:pass@192.168.1.12:554/stream1
+ ...
+
+
