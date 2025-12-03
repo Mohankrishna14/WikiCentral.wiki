@@ -5,7 +5,6 @@ sudo apt install openssh-server -y
 ```
 
 ```
-sudo systemctl status ssh
 
 sudo systemctl status ssh
 
