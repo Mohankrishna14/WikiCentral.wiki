@@ -8,3 +8,4 @@
 ```
 select name,id from all_cam;
 ```
+<img width="303" height="199" alt="image" src="https://github.com/user-attachments/assets/be0f1a88-458d-48a1-b0a4-3a460d20dbac" />
