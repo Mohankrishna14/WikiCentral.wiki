@@ -20,3 +20,7 @@ select name,id from all_cam;
 ```
 delete from all_cam where id=63;
 ```
+**Deleting Alerts with Camera Name**
+```
+ delete from all_alert where camera_name = 'test';
+```
