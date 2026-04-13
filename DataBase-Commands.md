@@ -24,3 +24,9 @@ delete from all_cam where id=63;
 ```
  delete from all_alert where camera_name = 'test';
 ```
+
+**Json using cam id** 
+
+```
+SELECT id, CONVERT(JSON USING utf8) FROM all_cam WHERE id = 166;
+```
