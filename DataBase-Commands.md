@@ -30,3 +30,11 @@ delete from all_cam where id=63;
 ```
 SELECT id, CONVERT(JSON USING utf8) FROM all_cam WHERE id = 166;
 ```
+
+**Setting  Site as Default in Gui**
+
+```
+UPDATE all_cam 
+SET json = JSON_SET(
+    CONVERT(json USING utf8), '$.site',"default");
+```
