@@ -1,24 +1,5 @@
 # AMD GPU Driver Installation Guide for Ubuntu
 
----
-
-## Table of Contents
-
-- [Step 1 — Disable Wayland](#step-1--disable-wayland)
-- [Step 2 — Check for Conflicting Drivers](#step-2--check-for-conflicting-drivers)
-- [Step 3 — Update Kernel Initramfs](#step-3--update-kernel-initramfs)
-- [Step 4 — Reboot](#step-4--reboot)
-- [Removing Previous Versions of AMD Drivers](#removing-previous-versions-of-amd-drivers)
-- [Step 6 — AMD Driver Installation](#step-6--amd-driver-installation)
-- [Step 7 — Reboot](#step-7--reboot)
-- [Step 8 — Verify Driver Installation](#step-8--verify-driver-installation)
-- [Step 9 — Install ROCm Toolkit](#step-9--install-rocm-toolkit)
-- [Step 10 — Verify ROCm Toolkit](#step-10--verify-rocm-toolkit)
-- [Step 11 — Install AMD Container Toolkit](#step-11--install-amd-container-toolkit)
-- [Verify AMD Container Toolkit by Running GPU Containers](#verify-amd-container-toolkit-by-running-gpu-containers)
-
----
-
 ### AMD Driver Update Guideline for Ubuntu
 
 1. Make `WaylandEnable=false`
@@ -27,7 +8,8 @@
 nano /etc/gdm3/custom.conf
 ```
 
-> Uncomment the line: `WaylandEnable=false`
+<img width="635" height="327" alt="image" src="https://github.com/user-attachments/assets/fd7cc543-65cc-4a0b-8252-a51a3c7abe79" />
+
 
 ---
 
