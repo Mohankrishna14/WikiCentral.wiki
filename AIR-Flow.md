@@ -41,3 +41,39 @@
   cd /home/dsal/AIR/airflow_rag_pipeline/airflow_project
   docker compose down
 ```
+
+**Database**
+
+**Run this:**
+```
+  cd /home/dsal/AIR/airflow_rag_pipeline/airflow_project
+```
+  docker compose exec postgres psql -U mlops -d ml_orchestration
+
+  **Then inside PostgreSQL, run:**
+```
+  SELECT id, document_id, chunk_index, token_count, page_number
+  FROM chunks
+  ORDER BY chunk_index;
+```
+  **To see the chunk text too:**
+```
+  SELECT id, chunk_index, text
+  FROM chunks
+  ORDER BY chunk_index;
+```
+  **For shorter preview text:**
+```
+  SELECT id, chunk_index, LEFT(text, 200) AS preview
+  FROM chunks
+  ORDER BY chunk_index;
+```
+  **To exit PostgreSQL:**
+```
+  \q
+```
+  **Or run it directly in one command:**
+```
+  docker compose exec postgres psql -U mlops -d ml_orchestration \
+    -c "SELECT id, chunk_index, LEFT(text, 200) AS preview FROM chunks ORDER BY chunk_index;"
+```
