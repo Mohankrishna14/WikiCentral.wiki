@@ -77,3 +77,11 @@
   docker compose exec postgres psql -U mlops -d ml_orchestration \
     -c "SELECT id, chunk_index, LEFT(text, 200) AS preview FROM chunks ORDER BY chunk_index;"
 ```
+
+**TO see Each Chunk by ID**
+
+```
+
+  docker compose exec postgres psql -U mlops -d ml_orchestration \
+    -c "SELECT chunk_index, text FROM chunks WHERE document_id = 1 AND chunk_index = 1;"
+```
