@@ -126,8 +126,80 @@ http://192.168.1.105/cgi-bin/configs.cgi
 
 
 
+**Standalone**
+
+```
+import requests
 
 
+class AKOMSpeaker:
+    def __init__(self, ip, username="admin", password="admin"):
+        self.ip = ip
+        self.username = username
+        self.password = password
+        self.session = requests.Session()
+
+    def login(self):
+        url = f"http://{self.ip}/action/login"
+
+        r = self.session.post(
+            url,
+            data={
+                "username": self.username,
+                "password": self.password
+            },
+            timeout=10
+        )
+
+        if r.status_code != 200:
+            raise Exception(f"Login failed: {r.text}")
+
+        print("Login successful")
+        return True
+
+    def _get(self, url):
+        r = self.session.get(url, timeout=10)
+
+        if r.status_code == 401:
+            print("Session expired. Logging in again...")
+            self.login()
+            r = self.session.get(url, timeout=10)
+
+        return r
+
+    def play(self, filename, volume=1):
+        url = (
+            f"http://{self.ip}/cgi-bin/incontrol.cgi"
+            f"?oper=play&act=play"
+            f"&file={filename}"
+            f"&mode=noloop"
+            f"&vol={volume}"
+        )
+
+        r = self._get(url)
+        print(r.text)
+
+    def stop(self):
+        url = (
+            f"http://{self.ip}/cgi-bin/incontrol.cgi"
+            f"?oper=play&act=stop"
+        )
+
+        r = self._get(url)
+        print(r.text)
+
+
+if __name__ == "__main__":
+    speaker = AKOMSpeaker(
+        ip="192.168.1.103",
+        username="admin",
+        password="admin"
+    )
+
+    speaker.login()
+    speaker.play("output2.wav", 1)
+
+```
 
 
 
